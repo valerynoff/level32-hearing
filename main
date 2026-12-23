@@ -1,0 +1,245 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#100d18">
+<title>LEVEL 32 — Hearing Unlocked</title>
+<style>
+:root {
+  --bg:#0b0a10;
+  --panel:#15121f;
+  --line:#46345e;
+  --violet:#b99aff;
+  --pink:#ed8cff;
+  --muted:#b9afc9;
+  --white:#f7f2ff;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  background:radial-gradient(ellipse at 50% -20%,#35204c,#15101e 38%,var(--bg) 75%);
+  color:var(--white);
+  font:16px/1.5 system-ui,sans-serif;
+  min-height:100vh;
+}
+main { width:min(920px,100%); margin:auto; padding:28px 18px 56px; }
+.top {
+  display:flex; justify-content:space-between; gap:12px;
+  color:var(--violet); font-size:.72rem;
+  letter-spacing:.16em; font-weight:800;
+}
+.status {
+  border:1px solid #39664e; color:#8ce6b2;
+  border-radius:99px; padding:5px 10px;
+}
+.hero { margin:48px auto 24px; text-align:center; }
+.eyebrow { color:var(--pink); letter-spacing:.25em; font-size:.75rem; font-weight:800; }
+h1 {
+  font-size:clamp(3rem,12vw,6.6rem);
+  line-height:.95; letter-spacing:-.07em;
+  margin:12px 0; text-shadow:0 0 32px #9a55dc70;
+}
+h2 { font-size:clamp(1.2rem,4vw,1.8rem); letter-spacing:.12em; color:var(--violet); margin:0; }
+.wave {
+  height:92px; display:flex; align-items:center;
+  justify-content:center; gap:5px; margin:26px auto 20px;
+}
+.wave i {
+  display:block; width:5px; border-radius:8px;
+  background:linear-gradient(180deg,var(--pink),#7952d4);
+  box-shadow:0 0 13px #b879ff80;
+}
+.tagline { font-weight:800; letter-spacing:.12em; }
+.note {
+  margin:34px auto 0; max-width:720px; text-align:left;
+  background:linear-gradient(135deg,#21182e,#15121d);
+  border:1px solid var(--line); border-radius:18px; padding:22px;
+}
+.note small { color:var(--muted); letter-spacing:.08em; }
+.note blockquote {
+  margin:12px 0 8px; font-size:clamp(1.15rem,3.8vw,1.65rem);
+  font-weight:750; line-height:1.3; color:#eadfff;
+}
+.note .wink { color:var(--pink); font-style:italic; }
+.intro { color:var(--muted); max-width:660px; margin:20px auto 0; }
+.start {
+  display:inline-block; margin-top:26px; padding:13px 30px;
+  border:1px solid #8e68bc; border-radius:12px;
+  background:#30213f; color:white; text-decoration:none;
+  font-weight:850; letter-spacing:.18em;
+}
+.section { margin-top:58px; }
+.section-head {
+  display:flex; justify-content:space-between;
+  align-items:end; gap:12px; margin-bottom:16px;
+}
+.section h3 { margin:0; color:var(--violet); font-size:1.2rem; letter-spacing:.12em; }
+.count { color:var(--muted); font-size:.85rem; }
+.progress { height:6px; background:#292333; border-radius:10px; overflow:hidden; margin:12px 0 22px; }
+.progress span {
+  display:block; height:100%; width:0;
+  background:linear-gradient(90deg,var(--violet),var(--pink));
+}
+.track-list { display:grid; gap:10px; }
+.track {
+  display:grid; grid-template-columns:42px 1fr auto;
+  align-items:center; gap:12px; padding:14px;
+  background:#15121fe8; border:1px solid #30263e; border-radius:13px;
+}
+.num { color:var(--pink); font-weight:800; }
+.track-title { font-weight:750; }
+.artist { color:var(--muted); font-size:.9rem; }
+.by { color:#a99bb9; font-size:.78rem; margin-top:3px; }
+.listen {
+  color:var(--violet); text-decoration:none;
+  border:1px solid #574270; border-radius:9px;
+  padding:7px 10px; font-size:.8rem; white-space:nowrap;
+}
+footer { margin-top:56px; text-align:center; color:#81758e; font-size:.75rem; letter-spacing:.12em; }
+@media(max-width:520px) {
+  main { padding:20px 14px 42px; }
+  .hero { margin-top:38px; }
+  .track { grid-template-columns:30px 1fr; }
+  .listen { grid-column:2; justify-self:start; }
+  .note { padding:18px; }
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <span>LEVEL 32 // AUDIO DATABASE</span>
+    <span class="status">● SYSTEM ONLINE</span>
+  </div>
+
+  <header class="hero">
+    <div class="eyebrow">PERSONAL SOUND ARCHIVE</div>
+    <h1>LEVEL 32</h1>
+    <h2>HEARING UNLOCKED</h2>
+    <div class="wave" id="wave" aria-hidden="true"></div>
+    <div class="tagline">32 YEARS. ONE SOUNDTRACK.</div>
+
+    <section class="note">
+      <small>A PERSONAL NOTE // FROM ADMIN</small>
+      <blockquote>Когда-то у меня был плейлист с песнями, которые напоминают о тебе.</blockquote>
+      <blockquote>Но он разросся настолько, что я перестала его пополнять.</blockquote>
+      <blockquote>Сегодня я немного исправляю эту ситуацию.</blockquote>
+      <div class="wink">
+        И да, если бы я составляла этот список одна, здесь была бы полная дискография Linkin Park и Lumen. Что тоже, согласись, неплохо? 😅
+      </div>
+    </section>
+
+    <p class="intro">
+      А этот саундтрек собирали люди, в чьей жизни есть Денис.
+      Каждая песня — чей-то личный выбор.
+    </p>
+    <a class="start" href="#archive">PRESS START ↓</a>
+  </header>
+
+  <section class="section" id="archive">
+    <div class="section-head">
+      <h3>TRACK ARCHIVE</h3>
+      <div class="count" id="count"></div>
+    </div>
+    <div class="progress"><span id="progress"></span></div>
+    <div class="track-list" id="tracks"></div>
+  </section>
+
+  <footer>END OF TRANSMISSION // MADE WITH ♥ FOR DENIS</footer>
+</main>
+
+<script>
+const tracks = [
+  {
+    title: "Кто пчёлок уважает",
+    artist: "",
+    from: "COLLEAGUE",
+    url: "https://music.yandex.ru/album/39263813/track/145315413?ref_id=5B4B9D2F-102A-4245-81F8-53D613B40350&utm_medium=copy_link"
+  },
+  {
+    title: "По кругу",
+    artist: "Йорш",
+    from: "COLLEAGUE",
+    url: "https://music.yandex.ru/album/6079649/track/45286538?ref_id=387E3AA9-E742-40ED-8264-C1BFA9019CA2&utm_medium=share_link_tg&utm_source=mobile_ios"
+  },
+  {
+    title: "Добро пожаловать в эскорт",
+    artist: "NEVERLOVE",
+    from: "COLLEAGUE",
+    url: "https://music.yandex.ru/album/29088766/track/121238880?ref_id=CFA43AB4-B105-45D9-88D6-7981CA905A06&utm_medium=share_link_tg&utm_source=mobile_ios"
+  },
+  {
+    title: "Пиво-пиво-пиво",
+    artist: "КняZz",
+    from: "FRIENDS",
+    url: "https://vk.ru/audio32930481_456239758_340bbeeb0300b13eaf"
+  },
+  {
+    title: "Государство",
+    artist: "Lumen",
+    from: "FRIENDS",
+    url: "https://vk.ru/audio32930481_456239759_a77d9c79cedc141724"
+  },
+  {
+    title: "Moonlight",
+    artist: "Freebird",
+    from: "FRIENDS",
+    url: "https://vk.ru/audio32930481_456239760_0cffd3f344d230f2a1"
+  }
+];
+
+const wave = document.getElementById("wave");
+[18,32,48,25,58,74,40,22,63,82,45,28,68,90,54,30,72,43,20,56,78,35,61,26,48,70,32,55,18,42,66,29,52,76,38,22,60,44,17].forEach(h => {
+  const bar = document.createElement("i");
+  bar.style.height = h + "%";
+  wave.appendChild(bar);
+});
+
+const list = document.getElementById("tracks");
+document.getElementById("count").textContent =
+  tracks.length + (tracks.length === 1 ? " TRACK" : " TRACKS");
+document.getElementById("progress").style.width =
+  Math.min(100, tracks.length / 32 * 100) + "%";
+
+tracks.forEach((t, i) => {
+  const row = document.createElement("article");
+  row.className = "track";
+
+  const num = document.createElement("div");
+  num.className = "num";
+  num.textContent = String(i + 1).padStart(2, "0");
+
+  const info = document.createElement("div");
+
+  const title = document.createElement("div");
+  title.className = "track-title";
+  title.textContent = t.title;
+
+  const artist = document.createElement("div");
+  artist.className = "artist";
+  artist.textContent = t.artist || "Исполнитель не указан";
+
+  const by = document.createElement("div");
+  by.className = "by";
+  by.textContent = "SELECTED BY: " + t.from;
+
+  info.append(title, artist, by);
+  row.append(num, info);
+
+  if (t.url) {
+    const link = document.createElement("a");
+    link.className = "listen";
+    link.href = t.url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = "LISTEN ↗";
+    row.append(link);
+  }
+
+  list.append(row);
+});
+</script>
+</body>
+</html>
