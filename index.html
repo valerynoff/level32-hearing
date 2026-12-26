@@ -92,7 +92,9 @@ h2 { font-size:clamp(1.2rem,4vw,1.8rem); letter-spacing:.12em; color:var(--viole
 }
 .shuffle:hover { background:#46305d; color:white; }
 .shuffle:focus-visible { outline:2px solid var(--pink); outline-offset:3px; }
-.progress { height:6px; background:#292333; border-radius:10px; overflow:hidden; margin:12px 0 22px; }
+.progress-label { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; color:var(--muted); font-size:.78rem; font-weight:800; letter-spacing:.1em; margin:12px 0 8px; }
+.progress-label strong { color:var(--pink); font-size:1rem; }
+.progress { height:6px; background:#292333; border-radius:10px; overflow:hidden; margin:0 0 22px; }
 .progress span {
   display:block; height:100%; width:0;
   background:linear-gradient(90deg,var(--violet),var(--pink));
@@ -216,6 +218,7 @@ footer { margin-top:42px; text-align:center; color:#81758e; font-size:.75rem; le
         <button class="shuffle" id="shuffle" type="button">SHUFFLE ↻</button>
       </div>
     </div>
+    <div class="progress-label" id="progress-label"></div>
     <div class="progress"><span id="progress"></span></div>
     <div class="track-list" id="tracks"></div>
   </section>
@@ -353,6 +356,10 @@ const wave = document.getElementById("wave");
 const list = document.getElementById("tracks");
 document.getElementById("count").textContent =
   tracks.length + (tracks.length === 1 ? " TRACK" : " TRACKS");
+const unlocked = Math.min(tracks.length, 32);
+const remaining = Math.max(0, 32 - tracks.length);
+document.getElementById("progress-label").innerHTML =
+  `<span><strong>${unlocked} / 32</strong> TRACKS UNLOCKED</span><span>${remaining > 0 ? remaining + " TRACKS TO UNLOCK" : "LEVEL 32 COMPLETE"}</span>`;
 document.getElementById("progress").style.width =
   Math.min(100, tracks.length / 32 * 100) + "%";
 
