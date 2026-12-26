@@ -321,8 +321,13 @@ const tracks = [
     title: "Семь морских свинок и один попугай",
     artist: "Авторский трек",
     from: "Лера",
-    audio: "https://raw.githubusercontent.com/valerynoff/level32-hearing/main/%D0%A1%D0%B5%D0%BC%D1%8C_%D0%BC%D0%BE%D1%80%D1%81%D0%BA%D0%B8%D1%85_%D1%81%D0%B2%D0%B8%D0%BD%D0%BE%D0%BA_%D0%B8_%D0%BE%D0%B4%D0%B8%D0%BD_%D0%BF%D0%BE%D0%BF%D1%83%D0%B3%D0%B0%D0%B9.mp3",
-    remix: "https://raw.githubusercontent.com/valerynoff/level32-hearing/main/%D0%A1%D0%B5%D0%BC%D1%8C%20%D0%BC%D0%BE%D1%80%D1%81%D0%BA%D0%B8%D1%85%20%D1%81%D0%B2%D0%B8%D0%BD%D0%BE%D0%BA%20%D0%B8%20%D0%BE%D0%B4%D0%B8%D0%BD%20%D0%BF%D0%BE%D0%BF%D1%83%D0%B3%D0%B0%D0%B9%20(remix%20version%20by%20Ricky,%20Chernysh,%20Shmel%27ka%20%26%20Cocosya).mp3"
+    audio: "https://raw.githubusercontent.com/valerynoff/level32-hearing/main/%D0%A1%D0%B5%D0%BC%D1%8C_%D0%BC%D0%BE%D1%80%D1%81%D0%BA%D0%B8%D1%85_%D1%81%D0%B2%D0%B8%D0%BD%D0%BE%D0%BA_%D0%B8_%D0%BE%D0%B4%D0%B8%D0%BD_%D0%BF%D0%BE%D0%BF%D1%83%D0%B3%D0%B0%D0%B9.mp3"
+  },
+  {
+    title: "Семь морских свинок и один попугай — BONUS REMIX",
+    artist: "Ricky, Chernysh, Shmel'ka & Cocosya",
+    from: "Рики, Черныш, Шмелька и Кокося",
+    audio: "https://raw.githubusercontent.com/valerynoff/level32-hearing/main/%D0%A1%D0%B5%D0%BC%D1%8C%20%D0%BC%D0%BE%D1%80%D1%81%D0%BA%D0%B8%D1%85%20%D1%81%D0%B2%D0%B8%D0%BD%D0%BE%D0%BA%20%D0%B8%20%D0%BE%D0%B4%D0%B8%D0%BD%20%D0%BF%D0%BE%D0%BF%D1%83%D0%B3%D0%B0%D0%B9%20(remix%20version%20by%20Ricky,%20Chernysh,%20Shmel%27ka%20%26%20Cocosya).mp3"
   },
   {
     title: "A Place for My Head",
@@ -390,20 +395,6 @@ function renderTracks(order) {
     source.type = "audio/mpeg";
     player.append(source);
     audioStack.append(player);
-    if (t.remix) {
-      const remixLabel = document.createElement("div");
-      remixLabel.className = "audio-label";
-      remixLabel.textContent = "BONUS REMIX // RICKY & THE GANG";
-      const remixPlayer = document.createElement("audio");
-      remixPlayer.controls = true;
-      remixPlayer.preload = "none";
-      remixPlayer.setAttribute("aria-label", "Ремикс: " + t.title);
-      const remixSource = document.createElement("source");
-      remixSource.src = t.remix;
-      remixSource.type = "audio/mpeg";
-      remixPlayer.append(remixSource);
-      audioStack.append(remixLabel, remixPlayer);
-    }
     row.append(audioStack);
   } else if (t.url) {
     const link = document.createElement("a");
