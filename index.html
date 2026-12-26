@@ -355,11 +355,7 @@ tracks.forEach((t, i) => {
   artist.className = "artist";
   artist.textContent = t.artist || "Исполнитель не указан";
 
-  const by = document.createElement("div");
-  by.className = "by";
-  by.textContent = "SELECTED BY: " + t.from;
-
-  info.append(title, artist, by);
+  info.append(title, artist);
   row.append(num, info);
 
   if (t.audio) {
