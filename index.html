@@ -114,6 +114,16 @@ h2 { font-size:clamp(1.2rem,4vw,1.8rem); letter-spacing:.12em; color:var(--viole
   height: 40px;
   filter: hue-rotate(220deg) saturate(.8);
 }
+.track iframe {
+  grid-column: 2 / -1;
+  display: block;
+  width: 100%;
+  max-width: 614px;
+  height: 244px;
+  border: 0;
+  border-radius: 10px;
+  background: #100d18;
+}
 .credits {
   margin:58px auto 0;
   padding:22px;
@@ -284,7 +294,8 @@ const tracks = [
     title: "Кайфмэн",
     artist: "The Hatters",
     from: "COLLEAGUE",
-    url: "https://music.yandex.ru/album/39728596/track/36734146?utm_source=web&utm_medium=copy_link"
+    url: "https://music.yandex.ru/album/39728596/track/36734146?utm_source=web&utm_medium=copy_link",
+    embed: "https://music.yandex.ru/iframe/album/39728596/track/36734146"
   },
   {
     title: "What If",
@@ -350,7 +361,14 @@ tracks.forEach((t, i) => {
   info.append(title, artist, by);
   row.append(num, info);
 
-  if (t.audio) {
+  if (t.embed) {
+    const player = document.createElement("iframe");
+    player.src = t.embed;
+    player.title = "Яндекс Музыка: " + t.title;
+    player.setAttribute("allow", "clipboard-write");
+    player.setAttribute("frameborder", "0");
+    row.append(player);
+  } else if (t.audio) {
     const player = document.createElement("audio");
     player.controls = true;
     player.preload = "none";
