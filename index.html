@@ -383,7 +383,8 @@ function renderTracks(order) {
   by.className = "by";
   by.textContent = "SELECTED BY: " + t.from;
 
-  info.append(title, artist, by);
+  info.append(title, artist);
+  if (t.from) info.append(by);
   row.append(num, info);
 
   if (t.audio) {
