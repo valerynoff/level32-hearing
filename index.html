@@ -84,6 +84,14 @@ h2 { font-size:clamp(1.2rem,4vw,1.8rem); letter-spacing:.12em; color:var(--viole
 }
 .section h3 { margin:0; color:var(--violet); font-size:1.2rem; letter-spacing:.12em; }
 .count { color:var(--muted); font-size:.85rem; }
+.shuffle {
+  border:1px solid #8e68bc; border-radius:9px;
+  padding:8px 12px; background:#30213f; color:var(--pink);
+  font:800 .75rem/1 system-ui,sans-serif; letter-spacing:.12em;
+  cursor:pointer;
+}
+.shuffle:hover { background:#46305d; color:white; }
+.shuffle:focus-visible { outline:2px solid var(--pink); outline-offset:3px; }
 .progress { height:6px; background:#292333; border-radius:10px; overflow:hidden; margin:12px 0 22px; }
 .progress span {
   display:block; height:100%; width:0;
@@ -201,7 +209,10 @@ footer { margin-top:42px; text-align:center; color:#81758e; font-size:.75rem; le
   <section class="section" id="archive">
     <div class="section-head">
       <h3>TRACK ARCHIVE</h3>
-      <div class="count" id="count"></div>
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:flex-end;">
+        <div class="count" id="count"></div>
+        <button class="shuffle" id="shuffle" type="button">SHUFFLE ↻</button>
+      </div>
     </div>
     <div class="progress"><span id="progress"></span></div>
     <div class="track-list" id="tracks"></div>
@@ -337,7 +348,9 @@ document.getElementById("count").textContent =
 document.getElementById("progress").style.width =
   Math.min(100, tracks.length / 32 * 100) + "%";
 
-tracks.forEach((t, i) => {
+function renderTracks(order) {
+  list.replaceChildren();
+  order.forEach((t, i) => {
   const row = document.createElement("article");
   row.className = "track";
 
@@ -383,6 +396,23 @@ tracks.forEach((t, i) => {
   }
 
   list.append(row);
+  });
+}
+
+let displayTracks = [...tracks];
+renderTracks(displayTracks);
+
+document.getElementById("shuffle").addEventListener("click", () => {
+  const previousOrder = displayTracks.map(t => t.title).join("|");
+  displayTracks = [...tracks];
+  for (let i = displayTracks.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [displayTracks[i], displayTracks[j]] = [displayTracks[j], displayTracks[i]];
+  }
+  if (displayTracks.length > 1 && displayTracks.map(t => t.title).join("|") === previousOrder) {
+    displayTracks.push(displayTracks.shift());
+  }
+  renderTracks(displayTracks);
 });
 </script>
 </body>
