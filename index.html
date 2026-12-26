@@ -105,8 +105,13 @@ h2 { font-size:clamp(1.2rem,4vw,1.8rem); letter-spacing:.12em; color:var(--viole
   padding:7px 10px; font-size:.8rem; white-space:nowrap;
 }
 .track audio {
-  width: min(250px, 100%);
-  height: 36px;
+  display: block !important;
+  visibility: visible;
+  opacity: 1;
+  width: 250px;
+  max-width: 100%;
+  min-width: 0;
+  height: 40px;
   filter: hue-rotate(220deg) saturate(.8);
 }
 .credits {
