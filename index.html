@@ -130,7 +130,13 @@ footer { margin-top:42px; text-align:center; color:#81758e; font-size:.75rem; le
 @media(max-width:520px) {
   main { padding:20px 14px 42px; }
   .hero { margin-top:38px; }
-  .track { grid-template-columns:30px 1fr; }
+  .track { grid-template-columns:30px minmax(0, 1fr); }
+  .track audio {
+    grid-column:2;
+    width:100%;
+    max-width:320px;
+    min-width:0;
+  }
   .listen { grid-column:2; justify-self:start; }
   .note { padding:18px; }
 }
