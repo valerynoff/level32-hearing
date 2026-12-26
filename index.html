@@ -104,6 +104,11 @@ h2 { font-size:clamp(1.2rem,4vw,1.8rem); letter-spacing:.12em; color:var(--viole
   border:1px solid #574270; border-radius:9px;
   padding:7px 10px; font-size:.8rem; white-space:nowrap;
 }
+.track audio {
+  width: min(250px, 100%);
+  height: 36px;
+  filter: hue-rotate(220deg) saturate(.8);
+}
 .credits {
   margin:58px auto 0;
   padding:22px;
@@ -274,13 +279,25 @@ const tracks = [
     title: "What If",
     artist: "The Alters",
     from: "LERA",
-    url: ""
+    audio: "https://raw.githubusercontent.com/valerynoff/level32-hearing/main/the_alters_14.%20What%20If%20(The%20Alters%20Song).mp3"
   },
   {
     title: "Денис, вставай с унитаза",
     artist: "Авторский трек",
     from: "LERA",
-    url: ""
+    audio: "https://raw.githubusercontent.com/valerynoff/level32-hearing/main/%D0%94%D0%B5%D0%BD%D0%B8%D1%81,%20%D0%B2%D1%81%D1%82%D0%B0%D0%B2%D0%B0%D0%B9%20%D1%81%20%D1%83%D0%BD%D0%B8%D1%82%D0%B0%D0%B7%D0%B0.mp3"
+  },
+  {
+    title: "Музей за спиной",
+    artist: "Авторский трек",
+    from: "LERA",
+    audio: "https://raw.githubusercontent.com/valerynoff/level32-hearing/main/%D0%9C%D1%83%D0%B7%D0%B5%D0%B9%20%D0%B7%D0%B0%20%D1%81%D0%BF%D0%B8%D0%BD%D0%BE%D0%B9.mp3"
+  },
+  {
+    title: "Семь морских свинок и один попугай",
+    artist: "Авторский трек",
+    from: "LERA",
+    audio: "https://raw.githubusercontent.com/valerynoff/level32-hearing/main/%D0%A1%D0%B5%D0%BC%D1%8C_%D0%BC%D0%BE%D1%80%D1%81%D0%BA%D0%B8%D1%85_%D1%81%D0%B2%D0%B8%D0%BD%D0%BE%D0%BA_%D0%B8_%D0%BE%D0%B4%D0%B8%D0%BD_%D0%BF%D0%BE%D0%BF%D1%83%D0%B3%D0%B0%D0%B9.mp3"
   }
 ];
 
@@ -322,7 +339,17 @@ tracks.forEach((t, i) => {
   info.append(title, artist, by);
   row.append(num, info);
 
-  if (t.url) {
+  if (t.audio) {
+    const player = document.createElement("audio");
+    player.controls = true;
+    player.preload = "none";
+    player.setAttribute("aria-label", "Воспроизвести: " + t.title);
+    const source = document.createElement("source");
+    source.src = t.audio;
+    source.type = "audio/mpeg";
+    player.append(source);
+    row.append(player);
+  } else if (t.url) {
     const link = document.createElement("a");
     link.className = "listen";
     link.href = t.url;
