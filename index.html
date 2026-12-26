@@ -63,6 +63,13 @@ h2 { font-size:clamp(1.2rem,4vw,1.8rem); letter-spacing:.12em; color:var(--viole
   font-weight:750; line-height:1.3; color:#eadfff;
 }
 .note .wink { color:var(--pink); font-style:italic; }
+.note a, .intro a {
+  color:var(--pink);
+  text-decoration:underline;
+  text-decoration-color:#8e68bc;
+  text-underline-offset:3px;
+}
+.note a:hover, .intro a:hover { color:white; }
 .intro { color:var(--muted); max-width:660px; margin:20px auto 0; }
 .start {
   display:inline-block; margin-top:26px; padding:13px 30px;
@@ -97,7 +104,24 @@ h2 { font-size:clamp(1.2rem,4vw,1.8rem); letter-spacing:.12em; color:var(--viole
   border:1px solid #574270; border-radius:9px;
   padding:7px 10px; font-size:.8rem; white-space:nowrap;
 }
-footer { margin-top:56px; text-align:center; color:#81758e; font-size:.75rem; letter-spacing:.12em; }
+.credits {
+  margin:58px auto 0;
+  padding:22px;
+  max-width:720px;
+  text-align:center;
+  background:linear-gradient(135deg,#21182e,#15121d);
+  border:1px solid var(--line);
+  border-radius:18px;
+}
+.credits h3 {
+  color:var(--violet);
+  font-size:1rem;
+  letter-spacing:.14em;
+  margin:0 0 12px;
+}
+.credits p { color:var(--muted); margin:0; line-height:1.9; }
+.credits strong { color:var(--pink); }
+footer { margin-top:42px; text-align:center; color:#81758e; font-size:.75rem; letter-spacing:.12em; }
 @media(max-width:520px) {
   main { padding:20px 14px 42px; }
   .hero { margin-top:38px; }
@@ -123,18 +147,38 @@ footer { margin-top:56px; text-align:center; color:#81758e; font-size:.75rem; le
 
     <section class="note">
       <small>A PERSONAL NOTE // FROM ADMIN</small>
-      <blockquote>Когда-то у меня был плейлист с песнями, которые напоминают о тебе.</blockquote>
-      <blockquote>Но он разросся настолько, что я перестала его пополнять.</blockquote>
-      <blockquote>Сегодня я немного исправляю эту ситуацию.</blockquote>
+
+      <blockquote>
+        Когда-то у меня был
+        <a href="https://music.yandex.ru/playlists/9cd17597-9a4d-81d6-a263-06a2a1cca462?utm_medium=copy_link&amp;ref_id=7c78cc24-97fe-48d4-ac54-4de289ca8c77" target="_blank" rel="noopener noreferrer">плейлист</a>
+        с песнями, которые напоминают о тебе.
+      </blockquote>
+
+      <blockquote>
+        Со временем он разросся настолько, что я перестала его пополнять.
+      </blockquote>
+
+      <blockquote>
+        А потом решила, что к твоему 32-му уровню пора собрать новый саундтрек.
+      </blockquote>
+
       <div class="wink">
-        И да, если бы я составляла этот список одна, здесь была бы полная дискография Linkin Park и Lumen. Что тоже, согласись, неплохо? 😅
+        Если бы я составляла этот список одна, здесь была бы почти полная дискография
+        <a href="https://music.yandex.ru/artist/36800?utm_source=web&amp;utm_medium=copy_link" target="_blank" rel="noopener noreferrer">Linkin Park</a>
+        и
+        <a href="https://music.yandex.ru/artist/41123?utm_source=web&amp;utm_medium=copy_link" target="_blank" rel="noopener noreferrer">Lumen</a>.
+        Что тоже, согласись, неплохо? 😅
       </div>
     </section>
 
     <p class="intro">
-      А этот саундтрек собирали люди, в чьей жизни есть Денис.
-      Каждая песня — чей-то личный выбор.
+      Но этот саундтрек собирали не только мои музыкальные демоны,
+      а люди, в чьей жизни есть Денис.
+      Кто-то сразу знал, какую песню предложить, кому-то пришлось подумать,
+      а кто-то, возможно, долго выбирал из нескольких вариантов.
+      В итоге у каждого трека здесь есть своя маленькая история и свой автор.
     </p>
+
     <a class="start" href="#archive">PRESS START ↓</a>
   </header>
 
@@ -147,6 +191,20 @@ footer { margin-top:56px; text-align:center; color:#81758e; font-size:.75rem; le
     <div class="track-list" id="tracks"></div>
   </section>
 
+  <section class="credits">
+    <h3>PLAYLIST CREDITS // CONTRIBUTORS</h3>
+    <p>
+      <strong>Даша</strong> · <strong>Ваня</strong> ·
+      <strong>Вероника</strong> · <strong>Антон</strong> ·
+      <strong>Ярик</strong> · <strong>мама</strong> ·
+      <strong>Соня</strong> · <strong>Лера</strong>
+    </p>
+    <p style="margin-top:12px;">
+      Спасибо, что помогли собрать этот саундтрек.
+      Без вас в базе было бы заметно меньше звука.
+    </p>
+  </section>
+
   <footer>END OF TRANSMISSION // MADE WITH ♥ FOR DENIS</footer>
 </main>
 
@@ -155,38 +213,62 @@ const tracks = [
   {
     title: "Кто пчёлок уважает",
     artist: "",
-    from: "COLLEAGUE",
+    from: "DASHA",
     url: "https://music.yandex.ru/album/39263813/track/145315413?ref_id=5B4B9D2F-102A-4245-81F8-53D613B40350&utm_medium=copy_link"
   },
   {
     title: "По кругу",
     artist: "Йорш",
-    from: "COLLEAGUE",
+    from: "DASHA",
     url: "https://music.yandex.ru/album/6079649/track/45286538?ref_id=387E3AA9-E742-40ED-8264-C1BFA9019CA2&utm_medium=share_link_tg&utm_source=mobile_ios"
   },
   {
     title: "Добро пожаловать в эскорт",
     artist: "NEVERLOVE",
-    from: "COLLEAGUE",
+    from: "DASHA",
     url: "https://music.yandex.ru/album/29088766/track/121238880?ref_id=CFA43AB4-B105-45D9-88D6-7981CA905A06&utm_medium=share_link_tg&utm_source=mobile_ios"
   },
   {
     title: "Пиво-пиво-пиво",
     artist: "КняZz",
-    from: "FRIENDS",
+    from: "FRIENDS OF DENIS",
     url: "https://vk.ru/audio32930481_456239758_340bbeeb0300b13eaf"
   },
   {
     title: "Государство",
     artist: "Lumen",
-    from: "FRIENDS",
+    from: "FRIENDS OF DENIS",
     url: "https://vk.ru/audio32930481_456239759_a77d9c79cedc141724"
   },
   {
     title: "Moonlight",
     artist: "Freebird",
-    from: "FRIENDS",
+    from: "FRIENDS OF DENIS",
     url: "https://vk.ru/audio32930481_456239760_0cffd3f344d230f2a1"
+  },
+  {
+    title: "Тигр",
+    artist: "L'One",
+    from: "DENIS'S ONLINE FRIEND",
+    url: "https://music.yandex.ru/album/3350279/track/28056553?utm_source=web&utm_medium=copy_link"
+  },
+  {
+    title: "Выхода нет",
+    artist: "Сплин",
+    from: "DENIS'S ONLINE FRIEND",
+    url: "https://music.yandex.ru/album/60058/track/39089632?utm_source=web&utm_medium=copy_link"
+  },
+  {
+    title: "Пол — это лава",
+    artist: "Заточка",
+    from: "COLLEAGUE",
+    url: "https://music.yandex.ru/album/41193910/track/117798264?utm_source=web&utm_medium=copy_link"
+  },
+  {
+    title: "Кайфмэн",
+    artist: "The Hatters",
+    from: "COLLEAGUE",
+    url: "https://music.yandex.ru/album/39728596/track/36734146?utm_source=web&utm_medium=copy_link"
   }
 ];
 
