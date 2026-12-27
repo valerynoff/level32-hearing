@@ -144,18 +144,44 @@ h2 { font-size:clamp(1.2rem,4vw,1.8rem); letter-spacing:.12em; color:var(--viole
 .credits p { color:var(--muted); margin:0; line-height:1.9; }
 .credits strong { color:var(--pink); }
 footer { margin-top:42px; text-align:center; color:#81758e; font-size:.75rem; letter-spacing:.12em; }
-@media(max-width:520px) {
-  main { padding:20px 14px 42px; }
-  .hero { margin-top:38px; }
-  .track { grid-template-columns:30px minmax(0, 1fr); }
-  .track audio {
-    grid-column:2;
-    width:100%;
-    max-width:320px;
-    min-width:0;
+@media(max-width:600px) {
+  main { padding:18px 12px 40px; }
+  .top { flex-wrap:wrap; align-items:center; font-size:.66rem; }
+  .hero { margin-top:32px; }
+  .section-head { align-items:flex-start; }
+  .track {
+    grid-template-columns:28px minmax(0, 1fr);
+    gap:10px;
+    padding:13px 11px;
   }
-  .listen { grid-column:2; justify-self:start; }
+  .track-title, .artist, .by { overflow-wrap:anywhere; }
+  .track > .audio-stack {
+    grid-column:2 / -1;
+    width:100%;
+    max-width:none;
+    margin-top:4px;
+  }
+  .track audio {
+    width:100%;
+    max-width:none;
+    min-width:0;
+    height:48px;
+    min-height:48px;
+  }
+  .listen {
+    grid-column:2 / -1;
+    justify-self:stretch;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    min-height:44px;
+    text-align:center;
+  }
   .note { padding:18px; }
+}
+@media(max-width:360px) {
+  .top { letter-spacing:.1em; }
+  .shuffle { padding:8px 9px; }
 }
 </style>
 </head>
